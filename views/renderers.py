@@ -88,6 +88,13 @@ def _render_language_script() -> str:
           el.setAttribute('hidden', 'hidden');
         }
       });
+      document.querySelectorAll('[data-lang-toggle]').forEach((el) => {
+        if (el.dataset.langToggle === lang) {
+          el.setAttribute('hidden', 'hidden');
+        } else {
+          el.removeAttribute('hidden');
+        }
+      });
     }
 
     function toggleMenu() {
@@ -172,6 +179,26 @@ def _render_page_style() -> str:
     }
     .menu-wrap {
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(40, 31, 20, 0.06);
     }
     .menu-button {
       border: 1px solid var(--line);
@@ -499,7 +526,11 @@ def _render_page_style() -> str:
         flex-direction: column;
       }
       .button-primary,
-      .button-secondary {
+      .button-secondary,
+      .lang-toggle {
+        width: 100%;
+      }
+      .menu-wrap {
         width: 100%;
       }
     }
@@ -547,12 +578,13 @@ def render_entry(entry) -> str:
         <div class="brand-sub" data-lang="en">research surface for reviewed weekly thinking</div>
       </div>
       <div class="menu-wrap">
+        <button class="lang-toggle" data-lang-toggle="ko" hidden onclick="applyLanguage('ko')">한글</button>
+        <button class="lang-toggle" data-lang-toggle="en" hidden onclick="applyLanguage('en')">English</button>
         <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
         <div id="menu-panel" class="menu-panel">
           <div class="menu-group">
             <div class="menu-label">Language</div>
-            <button class="menu-action" onclick="applyLanguage('ko')">한국어</button>
-            <button class="menu-action" onclick="applyLanguage('en')">English</button>
+            <div class="menu-action">Use the visible toggle beside the menu</div>
           </div>
           <div class="menu-group">
             <div class="menu-label">Navigate</div>
@@ -695,12 +727,13 @@ def render_index(entries) -> str:
         <div class="brand-sub" data-lang="en">human-reviewed weekly research for multi-intelligence futures</div>
       </div>
       <div class="menu-wrap">
+        <button class="lang-toggle" data-lang-toggle="ko" hidden onclick="applyLanguage('ko')">한글</button>
+        <button class="lang-toggle" data-lang-toggle="en" hidden onclick="applyLanguage('en')">English</button>
         <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
         <div id="menu-panel" class="menu-panel">
           <div class="menu-group">
             <div class="menu-label">Language</div>
-            <button class="menu-action" onclick="applyLanguage('ko')">한국어</button>
-            <button class="menu-action" onclick="applyLanguage('en')">English</button>
+            <div class="menu-action">Use the visible toggle beside the menu</div>
           </div>
           <div class="menu-group">
             <div class="menu-label">Navigate</div>

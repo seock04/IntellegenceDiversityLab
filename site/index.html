@@ -64,6 +64,26 @@
     }
     .menu-wrap {
       position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(14px);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(40, 31, 20, 0.06);
     }
     .menu-button {
       border: 1px solid var(--line);
@@ -391,7 +411,11 @@
         flex-direction: column;
       }
       .button-primary,
-      .button-secondary {
+      .button-secondary,
+      .lang-toggle {
+        width: 100%;
+      }
+      .menu-wrap {
         width: 100%;
       }
     }
@@ -408,6 +432,13 @@
           el.removeAttribute('hidden');
         } else {
           el.setAttribute('hidden', 'hidden');
+        }
+      });
+      document.querySelectorAll('[data-lang-toggle]').forEach((el) => {
+        if (el.dataset.langToggle === lang) {
+          el.setAttribute('hidden', 'hidden');
+        } else {
+          el.removeAttribute('hidden');
         }
       });
     }
@@ -441,12 +472,13 @@
         <div class="brand-sub" data-lang="en">human-reviewed weekly research for multi-intelligence futures</div>
       </div>
       <div class="menu-wrap">
+        <button class="lang-toggle" data-lang-toggle="ko" hidden onclick="applyLanguage('ko')">한글</button>
+        <button class="lang-toggle" data-lang-toggle="en" hidden onclick="applyLanguage('en')">English</button>
         <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
         <div id="menu-panel" class="menu-panel">
           <div class="menu-group">
             <div class="menu-label">Language</div>
-            <button class="menu-action" onclick="applyLanguage('ko')">한국어</button>
-            <button class="menu-action" onclick="applyLanguage('en')">English</button>
+            <div class="menu-action">Use the visible toggle beside the menu</div>
           </div>
           <div class="menu-group">
             <div class="menu-label">Navigate</div>
@@ -524,8 +556,8 @@
           <span class="section-kicker" data-lang="en">Archive Status</span>
           <h2 class="section-title" data-lang="ko">현재 상태</h2>
           <h2 class="section-title" data-lang="en">Current status</h2>
-          <p class="section-copy" data-lang="ko">가장 최근 반영 시각은 2026-04-12 03:18 UTC 기준입니다. 최신 index 정렬은 날짜와 시간 기준으로 계산됩니다.</p>
-          <p class="section-copy" data-lang="en">The latest generated state reflects 2026-04-12 03:18 UTC. Index ordering now follows date-and-time recency rather than date alone.</p>
+          <p class="section-copy" data-lang="ko">가장 최근 반영 시각은 2026-04-12 06:15 UTC 기준입니다. 최신 index 정렬은 날짜와 시간 기준으로 계산됩니다.</p>
+          <p class="section-copy" data-lang="en">The latest generated state reflects 2026-04-12 06:15 UTC. Index ordering now follows date-and-time recency rather than date alone.</p>
         </section>
       </aside>
 
