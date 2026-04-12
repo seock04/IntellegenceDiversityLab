@@ -82,7 +82,11 @@ def _render_language_script() -> str:
       document.body.dataset.lang = lang;
       localStorage.setItem('idl-lang', lang);
       document.querySelectorAll('[data-lang]').forEach((el) => {
-        el.style.display = el.dataset.lang === lang ? '' : 'none';
+        if (el.dataset.lang === lang) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', 'hidden');
+        }
       });
     }
 
@@ -456,7 +460,7 @@ def _render_page_style() -> str:
       padding-bottom: 24px;
       background: rgba(255,255,255,0.72);
     }
-    [data-lang] { display: none; }
+    [hidden] { display: none !important; }
     @media (max-width: 960px) {
       .main-grid {
         grid-template-columns: minmax(0, 1fr);

@@ -352,7 +352,7 @@
       padding-bottom: 24px;
       background: rgba(255,255,255,0.72);
     }
-    [data-lang] { display: none; }
+    [hidden] { display: none !important; }
     @media (max-width: 960px) {
       .main-grid {
         grid-template-columns: minmax(0, 1fr);
@@ -404,7 +404,11 @@
       document.body.dataset.lang = lang;
       localStorage.setItem('idl-lang', lang);
       document.querySelectorAll('[data-lang]').forEach((el) => {
-        el.style.display = el.dataset.lang === lang ? '' : 'none';
+        if (el.dataset.lang === lang) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', 'hidden');
+        }
       });
     }
 
@@ -520,8 +524,8 @@
           <span class="section-kicker" data-lang="en">Archive Status</span>
           <h2 class="section-title" data-lang="ko">현재 상태</h2>
           <h2 class="section-title" data-lang="en">Current status</h2>
-          <p class="section-copy" data-lang="ko">가장 최근 반영 시각은 2026-04-12 03:13 UTC 기준입니다. 최신 index 정렬은 날짜와 시간 기준으로 계산됩니다.</p>
-          <p class="section-copy" data-lang="en">The latest generated state reflects 2026-04-12 03:13 UTC. Index ordering now follows date-and-time recency rather than date alone.</p>
+          <p class="section-copy" data-lang="ko">가장 최근 반영 시각은 2026-04-12 03:18 UTC 기준입니다. 최신 index 정렬은 날짜와 시간 기준으로 계산됩니다.</p>
+          <p class="section-copy" data-lang="en">The latest generated state reflects 2026-04-12 03:18 UTC. Index ordering now follows date-and-time recency rather than date alone.</p>
         </section>
       </aside>
 
