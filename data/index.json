@@ -1,0 +1,15 @@
+[
+  {
+    "source_path": "research/2026/2026-04-12-intelligence-diversity-lab-pages-mvp-test.md",
+    "title_ko": "인텔리전스 다이버시티 랩 페이지 MVP 테스트",
+    "title_en": "Intelligence Diversity Lab Pages MVP Test",
+    "date": "2026-04-12",
+    "slug": "intelligence-diversity-lab-pages-mvp-test",
+    "summary_ko": "IDL 저장소 surface의 GitHub Pages와 정적 HTML 생성 흐름을 검증하기 위한 테스트 문서.",
+    "summary_en": "A test entry for verifying the GitHub Pages and static HTML generation flow in the IDL repository surface.",
+    "status": "accepted",
+    "next_action_ko": "Pages에 반영된 결과와 링크 구조를 확인한다.",
+    "next_action_en": "Verify the published Pages result and link structure.",
+    "body_html": "<h1>Intelligence Diversity Lab Pages MVP Test</h1>\n<h2>Korean</h2>\n<h3>목적</h3>\n<ul>\n<li>IDL surface의 정적 사이트 생성과 Pages 배포가 실제로 동작하는지 확인한다.</li>\n</ul>\n<h3>확인 포인트</h3>\n<ul>\n<li>승인된 문서가 index에 노출되는가</li>\n<li>detail page가 생성되는가</li>\n<li>링크가 정상적으로 연결되는가</li>\n</ul>\n<h3>기대 결과</h3>\n<ul>\n<li>index 페이지에 테스트 문서 카드가 나타난다.</li>\n<li>detail 페이지가 생성된다.</li>\n<li>이후 승인 문서 누적 흐름의 기준 예시로 쓸 수 있다.</li>\n</ul>\n<h2>English</h2>\n<h3>Purpose</h3>\n<ul>\n<li>Verify that the static site generation and Pages deployment in the IDL surface work in practice.</li>\n</ul>\n<h3>Checkpoints</h3>\n<ul>\n<li>Does the accepted entry appear on the index page?</li>\n<li>Is a detail page generated?</li>\n<li>Do the links work correctly?</li>\n</ul>\n<h3>Expected result</h3>\n<ul>\n<li>The test entry appears on the index page.</li>\n<li>A detail page is generated.</li>\n<li>This can serve as the first example of the approved publishing flow.</li>\n</ul>"
+  }
+]

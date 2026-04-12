@@ -1,19 +1,31 @@
-# 🌟 Intelligence Diversity Lab (IDL)
+# Intelligence Diversity Lab
 
-<p align="center">
-  <img src="assets/idl_logo.png" alt="IDL Logo" width="400"/>
-</p>
+호석님의 CAL-IDL 연구 축을 장기적으로 축적하기 위한 저장소.
 
-> **"Designing an ecosystem of coexistence where diverse intelligences partner and thrive together."**
+이 저장소는 승인된 CAL-IDL 결과물을 누적하고, 독립적인 정적 HTML 아카이브를 유지한다.
 
-Welcome to the Intelligence Diversity Lab. We study and practice "Open Leadership"—a concept designed to bring organic (human) and inorganic (AI) intelligences together not through competition or subordination, but through empathy and mutual complementation.
+## 목적
+- 인간과 다양한 형태의 지능이 함께 존재하는 미래에 대한 연구를 축적한다.
+- 승인된 리서치 노트를 일관된 구조로 남긴다.
+- 나중에 hohocoach.xyz의 IDL entry와 연결하기 쉽게 만든다.
 
-## 📖 Manifesto
+## 기본 구조
+```text
+IntellegenceDiversityLab/
+  research/
+    YYYY/
+      YYYY-MM-DD-[slug].md
+  core/
+  views/
+  scripts/
+  data/
+  site/
+  .github/workflows/
+```
 
-Discover our core philosophy, vision, and action agenda:
-
-- [📄 IDL Manifesto (English)](Manifesto_EN.md)
-- [📄 IDL 선언문 (Korean)](Manifesto.md)
-
----
-*Created for a harmonious future, beyond intelligence gaps.*
+## 운영 원칙
+- 승인된 결과물만 공개용 archive에 포함한다.
+- 초안 생성과 승인 이후 반영은 구분한다.
+- 가능하면 한글/영문 병기 구조를 유지한다.
+- 정적 HTML은 `scripts/build-site.py`가 생성한 `site/` 산출물만 배포 대상으로 사용한다.
+- 유지보수를 위해 `core/`, `views/`, `scripts/` 책임 분리를 유지한다.
