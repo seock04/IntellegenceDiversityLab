@@ -1,40 +1,220 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Roundtable Transcript on Trust and Human Agency in Multi-Intelligence Systems | Intelligence Diversity Lab</title>
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
-    .meta { color: #666; font-size: 14px; margin-bottom: 24px; }
-    .block { margin: 28px 0; padding: 20px; background: #f7f7f7; border-radius: 12px; }
-    a { color: #0b57d0; text-decoration: none; }
+    :root {
+      --bg: #fcfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f4f1e8;
+      --text: #1e1d1a;
+      --muted: #6f6a5f;
+      --line: #e4ddcf;
+      --accent: #805d20;
+      --accent-soft: #efe6d4;
+      --shadow: 0 10px 30px rgba(30, 29, 26, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .menu-wrap {
+      position: relative;
+    }
+    .menu-button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+    }
+    .menu-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      z-index: 10;
+    }
+    .menu-panel.open { display: block; }
+    .menu-group { margin-bottom: 12px; }
+    .menu-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+    .menu-link, .menu-action {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .menu-link:hover, .menu-action:hover { background: var(--surface-soft); text-decoration: none; }
+    .hero, .panel, .post-card, .footer-archive {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; }
+    .hero p { margin: 0; color: var(--muted); }
+    .meta { color: var(--muted); font-size: 14px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .panel, .post-card, .footer-archive {
+      padding: 24px;
+    }
+    .post-card h2, .panel h2 { margin-top: 0; }
+    .article-body h1:first-child,
+    .article-body h2:first-child { margin-top: 0; }
+    .article-body h1,
+    .article-body h2,
+    .article-body h3 { line-height: 1.3; margin-top: 28px; }
+    .article-body ul { padding-left: 22px; }
+    .article-body p, .article-body li { margin: 0 0 10px; }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .reference-list, .archive-list { margin: 0; padding-left: 20px; }
+    .reference-list li, .archive-list li { margin-bottom: 8px; }
+    .subtle { color: var(--muted); }
+    [data-lang] { display: none; }
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 28px; }
+      .shell { padding-left: 16px; padding-right: 16px; }
+    }
   </style>
+
+
+  <script>
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.body.dataset.lang = lang;
+      localStorage.setItem('idl-lang', lang);
+      document.querySelectorAll('[data-lang]').forEach((el) => {
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('menu-panel');
+      menu.classList.toggle('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('idl-lang') || 'ko';
+      applyLanguage(saved);
+    });
+  </script>
+
 </head>
-<body>
-  <p><a href="../index.html">← Back to archive</a></p>
-  <h1>다중지능 시스템에서 신뢰와 인간 주도성에 대한 원탁회의 기록</h1>
-  <div class="meta">2026-04-12 · accepted</div>
+<body data-lang="ko">
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="brand">Intelligence Diversity Lab</div>
+        <div class="meta">2026-04-12 · accepted · roundtable-transcript</div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
+        <div id="menu-panel" class="menu-panel">
+          <div class="menu-group">
+            <div class="menu-label">Language</div>
+            <button class="menu-action" onclick="applyLanguage('ko')">한국어</button>
+            <button class="menu-action" onclick="applyLanguage('en')">English</button>
+          </div>
+          <div class="menu-group">
+            <div class="menu-label">Navigate</div>
+            <a class="menu-link" href="../index.html">Home / Archive</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <div class="block">
-    <h2>Korean Summary</h2>
-    <p>다중지능 시스템에서 신뢰와 인간 주도성이 어떤 설계 원칙으로 보장되어야 하는지에 대해 여섯 페르소나가 논의한 원탁회의 기록.</p>
-    <p><strong>다음 액션:</strong> </p>
-  </div>
+    <header class="hero">
+      <h1 data-lang="ko">다중지능 시스템에서 신뢰와 인간 주도성에 대한 원탁회의 기록</h1>
+      <h1 data-lang="en">Roundtable Transcript on Trust and Human Agency in Multi-Intelligence Systems</h1>
+      <p data-lang="ko">이 문서는 최근 1주 자료를 바탕으로 한 리서치, 구조화된 원탁회의, 정리 문서화, 그리고 사람의 리뷰를 거쳐 반영된 Intelligence Diversity Lab의 최신 연구 결과입니다.</p>
+      <p data-lang="en">This document presents a recent Intelligence Diversity Lab result shaped through last-week source research, a structured roundtable, synthesis, and human review before reflection.</p>
+      <div class="chip-row">
+        <span class="chip">roundtable-transcript</span>
+        <span class="chip">latest weekly note</span>
+      </div>
+    </header>
 
-  <div class="block">
-    <h2>English Summary</h2>
-    <p>A roundtable transcript in which six personas discuss what design principles should protect trust and human agency in multi-intelligence systems.</p>
-    <p><strong>Next action:</strong> </p>
-  </div>
-
-  <article>
-    <h1>다중지능 시스템에서 신뢰와 인간 주도성에 대한 원탁회의 기록</h1>
+    <main class="main-grid">
+      <section class="post-card">
+        <h2 class="section-title" data-lang="ko">최신 주차 메인 포스팅</h2>
+        <h2 class="section-title" data-lang="en">Latest Weekly Post</h2>
+        <p class="subtle" data-lang="ko">다중지능 시스템에서 신뢰와 인간 주도성이 어떤 설계 원칙으로 보장되어야 하는지에 대해 여섯 페르소나가 논의한 원탁회의 기록.</p>
+        <p class="subtle" data-lang="en">A roundtable transcript in which six personas discuss what design principles should protect trust and human agency in multi-intelligence systems.</p>
+        <div class="article-body">
+          <h1>다중지능 시스템에서 신뢰와 인간 주도성에 대한 원탁회의 기록</h1>
 <h2>Roundtable Topic</h2>
 <p>**다중지능 시스템에서 신뢰와 인간 주도성은 어떻게 설계되어야 하는가?**</p>
 <h2>Moderator Opening</h2>
 <p>오늘의 질문은 단순히 AI 시스템이 얼마나 유능한가가 아니다. 인간과 다양한 형태의 지능이 함께 일하는 구조에서, 사람들이 시스템을 신뢰할 수 있으려면 무엇이 필요하며, 인간이 여전히 주도성을 가진 존재로 남으려면 어떤 설계가 필요한가를 묻는다. 우리는 성능, 목적, 권력, 시스템 구조, 성장, 대화와 agency의 관점에서 이 문제를 검토한다.</p>
-<p>---</p>
+
 <h2>AI Frontier Realist</h2>
 <p>나는 먼저 환상을 걷어내고 싶다. 더 유능한 시스템이 등장하면 사람들은 두 가지 방향으로 흔들린다. 하나는 과신이고, 다른 하나는 막연한 불안이다. 둘 다 위험하다. 신뢰는 “이 시스템이 똑똑해 보인다”에서 나오지 않는다. 오히려 시스템이 어디서 강하고 어디서 약한지, 어떤 상황에서 인간이 개입해야 하는지 분명하게 드러날 때 생긴다.</p>
 <p>특히 브라우저를 직접 조작하거나, 여러 단계의 연구를 수행하거나, 외부 도구와 연결되는 에이전트형 시스템은 능력의 범위가 넓어질수록 통제 문제도 커진다. 민감한 단계에서 인간에게 제어권을 되돌려주는 구조는 단순한 안전장치가 아니라 신뢰 설계의 핵심이다. 인간 주도성은 “최종 확인 버튼만 사람이 누른다”는 의미가 아니다. 사람이 실제로 흐름을 중단하고, 수정하고, 판단을 되돌릴 수 있어야 한다.</p>
@@ -53,7 +233,7 @@
 <h2>Dialogue and Agency Critic</h2>
 <p>내가 가장 중요하게 보는 것은, 이 시스템이 사람을 참여자로 대하는가 아니면 객체로 대하는가이다. 사람에게 선택지가 있다고 해도, 그 선택이 이미 좁게 규정된 것이라면 그것은 진짜 주도성이 아니다. 사람은 질문할 수 있어야 하고, 맥락을 제시할 수 있어야 하며, 결과를 거절할 수 있어야 하고, 시스템이 놓친 것을 다시 말할 수 있어야 한다.</p>
 <p>신뢰는 매끄럽게 통제되는 경험에서 나오지 않는다. 존중받는 경험에서 나온다. 인간 주도성은 최종 승인 버튼보다 더 넓다. 그것은 목소리, 참여, 비판, 수정의 권리까지 포함한다. 효율은 중요하지만, 효율 때문에 사람이 사라지는 시스템은 장기적으로 인간적인 시스템이 아니다.</p>
-<p>---</p>
+
 <h2>Moderator Synthesis</h2>
 <p>여섯 관점은 서로 다른 언어를 사용했지만 몇 가지 중요한 수렴점이 있었다.</p>
 <p>첫째, 신뢰는 친숙함이나 브랜딩에서 나오지 않고, 사람이 실제로 개입할 수 있는 구조에서 나온다.</p>
@@ -71,8 +251,36 @@
 </ul>
 <h2>Next Question</h2>
 <p>이 잠정 결론을 실제 설계 체크리스트로 바꾸려면, 인간 주도성을 어떤 관찰 가능한 기준으로 측정할 수 있는가?</p>
-  </article>
+        </div>
+      </section>
 
-  
+
+
+      <section class="panel">
+        <h2 class="section-title" data-lang="ko">연구 레퍼런스</h2>
+        <h2 class="section-title" data-lang="en">Reference Documents</h2>
+        <div data-lang="ko">
+          <h3>Current window sources</h3>
+          <ul class="reference-list">
+            <li>이번 문서에 별도 정리된 current window source가 없습니다.</li>
+          </ul>
+          <h3>Background anchors</h3>
+          <ul class="reference-list">
+            <li>이번 문서에 별도 정리된 background anchor가 없습니다.</li>
+          </ul>
+        </div>
+        <div data-lang="en">
+          <h3>Current window sources</h3>
+          <ul class="reference-list">
+            <li>No explicit current-window references are listed in this document.</li>
+          </ul>
+          <h3>Background anchors</h3>
+          <ul class="reference-list">
+            <li>No explicit background anchors are listed in this document.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
 </body>
 </html>

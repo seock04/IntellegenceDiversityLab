@@ -4,40 +4,229 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Intelligence Diversity Lab</title>
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #222; }
-    .meta { color: #666; font-size: 14px; margin-bottom: 8px; }
-    .card { margin: 20px 0; padding: 20px; border: 1px solid #e5e5e5; border-radius: 14px; }
-    a { color: #0b57d0; text-decoration: none; }
+    :root {
+      --bg: #fcfbf7;
+      --surface: #ffffff;
+      --surface-soft: #f4f1e8;
+      --text: #1e1d1a;
+      --muted: #6f6a5f;
+      --line: #e4ddcf;
+      --accent: #805d20;
+      --accent-soft: #efe6d4;
+      --shadow: 0 10px 30px rgba(30, 29, 26, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .menu-wrap {
+      position: relative;
+    }
+    .menu-button {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      font-size: 14px;
+    }
+    .menu-panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 52px;
+      width: 220px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 14px;
+      z-index: 10;
+    }
+    .menu-panel.open { display: block; }
+    .menu-group { margin-bottom: 12px; }
+    .menu-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; }
+    .menu-link, .menu-action {
+      display: block;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .menu-link:hover, .menu-action:hover { background: var(--surface-soft); text-decoration: none; }
+    .hero, .panel, .post-card, .footer-archive {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.2; }
+    .hero p { margin: 0; color: var(--muted); }
+    .meta { color: var(--muted); font-size: 14px; }
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+    .panel, .post-card, .footer-archive {
+      padding: 24px;
+    }
+    .post-card h2, .panel h2 { margin-top: 0; }
+    .article-body h1:first-child,
+    .article-body h2:first-child { margin-top: 0; }
+    .article-body h1,
+    .article-body h2,
+    .article-body h3 { line-height: 1.3; margin-top: 28px; }
+    .article-body ul { padding-left: 22px; }
+    .article-body p, .article-body li { margin: 0 0 10px; }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .reference-list, .archive-list { margin: 0; padding-left: 20px; }
+    .reference-list li, .archive-list li { margin-bottom: 8px; }
+    .subtle { color: var(--muted); }
+    [data-lang] { display: none; }
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 28px; }
+      .shell { padding-left: 16px; padding-right: 16px; }
+    }
   </style>
+
+
+  <script>
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.body.dataset.lang = lang;
+      localStorage.setItem('idl-lang', lang);
+      document.querySelectorAll('[data-lang]').forEach((el) => {
+        el.style.display = el.dataset.lang === lang ? '' : 'none';
+      });
+    }
+
+    function toggleMenu() {
+      const menu = document.getElementById('menu-panel');
+      menu.classList.toggle('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('idl-lang') || 'ko';
+      applyLanguage(saved);
+    });
+  </script>
+
 </head>
-<body>
-  <h1>Intelligence Diversity Lab</h1>
-  <p>승인된 CAL-IDL 결과물을 누적하는 공개 아카이브입니다.</p>
-  <p class="meta">Generated at 2026-04-12 02:49 UTC</p>
-  
-        <article class="card">
-          <div class="meta">2026-04-12 · accepted · research-note</div>
-          <h2><a href="entries/intelligence-diversity-lab-pages-mvp-test.html">인텔리전스 다이버시티 랩 페이지 MVP 테스트</a></h2>
-          <p>IDL 저장소 surface의 GitHub Pages와 정적 HTML 생성 흐름을 검증하기 위한 테스트 문서.</p>
-          <p><strong>Next:</strong> Pages에 반영된 결과와 링크 구조를 확인한다.</p>
-        </article>
-        
+<body data-lang="ko">
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="brand">Intelligence Diversity Lab</div>
+        <div class="meta">Generated at 2026-04-12 02:59 UTC</div>
+      </div>
+      <div class="menu-wrap">
+        <button class="menu-button" onclick="toggleMenu()">☰ Menu</button>
+        <div id="menu-panel" class="menu-panel">
+          <div class="menu-group">
+            <div class="menu-label">Language</div>
+            <button class="menu-action" onclick="applyLanguage('ko')">한국어</button>
+            <button class="menu-action" onclick="applyLanguage('en')">English</button>
+          </div>
+          <div class="menu-group">
+            <div class="menu-label">Navigate</div>
+            <a class="menu-link" href="index.html">Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
-        <article class="card">
-          <div class="meta">2026-04-12 · accepted · roundtable-transcript</div>
-          <h2><a href="entries/trust-and-human-agency-in-multi-intelligence-systems-roundtable.html">다중지능 시스템에서 신뢰와 인간 주도성에 대한 원탁회의 기록</a></h2>
-          <p>다중지능 시스템에서 신뢰와 인간 주도성이 어떤 설계 원칙으로 보장되어야 하는지에 대해 여섯 페르소나가 논의한 원탁회의 기록.</p>
-          <p><strong>Next:</strong> </p>
-        </article>
-        
+    <header class="hero">
+      <h1 data-lang="ko">Intelligence Diversity Lab</h1>
+      <h1 data-lang="en">Intelligence Diversity Lab</h1>
+      <p data-lang="ko">이 페이지는 Intelligence Diversity Lab의 최신 연구 결과를 보여줍니다. 각 결과는 최근 1주 자료를 바탕으로 리서치, 원탁회의, 정리 문서화, 사람의 리뷰 과정을 거쳐 반영됩니다.</p>
+      <p data-lang="en">This page presents the latest output from the Intelligence Diversity Lab. Each result is shaped through recent-source research, a structured roundtable, synthesis, and human review before publication.</p>
+    </header>
 
-        <article class="card">
-          <div class="meta">2026-04-12 · accepted · research-note</div>
-          <h2><a href="entries/trust-and-human-agency-in-multi-intelligence-systems.html">다중지능 시스템에서 신뢰와 인간 주도성은 어떻게 설계되어야 하는가</a></h2>
-          <p>인간과 다양한 형태의 지능이 함께 일하는 미래에서는 성능만이 아니라 신뢰, 인간 주도성, 참여 구조를 함께 설계해야 한다. 이번 초안은 기술, 목적, 문명, 시스템, 성장, 대화의 여섯 관점을 통해 그 핵심 설계 원칙을 정리한다.</p>
-          <p><strong>Next:</strong> 신뢰와 인간 주도성을 평가할 수 있는 실제 설계 체크리스트를 다음 연구에서 도출한다.</p>
-        </article>
-        
+    <main class="main-grid">
+
+      <section class="post-card">
+        <div class="meta">2026-04-12 · accepted</div>
+        <h2 class="section-title" data-lang="ko">최신 주차 메인 내용</h2>
+        <h2 class="section-title" data-lang="en">Latest Weekly Feature</h2>
+        <h3 data-lang="ko"><a href="entries/trust-and-human-agency-in-multi-intelligence-systems.html">다중지능 시스템에서 신뢰와 인간 주도성은 어떻게 설계되어야 하는가</a></h3>
+        <h3 data-lang="en"><a href="entries/trust-and-human-agency-in-multi-intelligence-systems.html">How Trust and Human Agency Should Be Designed in Multi-Intelligence Systems</a></h3>
+        <p data-lang="ko">인간과 다양한 형태의 지능이 함께 일하는 미래에서는 성능만이 아니라 신뢰, 인간 주도성, 참여 구조를 함께 설계해야 한다. 이번 초안은 기술, 목적, 문명, 시스템, 성장, 대화의 여섯 관점을 통해 그 핵심 설계 원칙을 정리한다.</p>
+        <p data-lang="en">In futures where humans work alongside diverse forms of intelligence, performance alone is not enough. Trust, human agency, and participation must also be designed intentionally. This draft organizes core design principles through six perspectives: technology, purpose, civilization, systems, learning, and dialogue.</p>
+        <p><a href="entries/trust-and-human-agency-in-multi-intelligence-systems.html" data-lang="ko">전체 글 보기</a><a href="entries/trust-and-human-agency-in-multi-intelligence-systems.html" data-lang="en">Read full post</a></p>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title" data-lang="ko">라운드테이블 대화록</h2>
+        <h2 class="section-title" data-lang="en">Roundtable Transcript</h2>
+        <p data-lang="ko">최신 주차 결과의 토론 과정을 함께 볼 수 있습니다.</p>
+        <p data-lang="en">You can also read the roundtable conversation behind this week’s result.</p>
+        <p><a href="entries/trust-and-human-agency-in-multi-intelligence-systems-roundtable.html" data-lang="ko">대화록 보기</a><a href="entries/trust-and-human-agency-in-multi-intelligence-systems-roundtable.html" data-lang="en">View transcript</a></p>
+      </section>
+
+      <section class="footer-archive">
+        <h2 class="section-title" data-lang="ko">이전 주차 연구</h2>
+        <h2 class="section-title" data-lang="en">Previous Weekly Research</h2>
+        <ul class="archive-list">
+          <li>이전 주차 연구가 아직 없습니다.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
