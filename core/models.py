@@ -19,3 +19,4 @@ class Entry:
     document_type: str = "research-note"
     linked_note: str = ""
     linked_transcript_slug: str = ""
+    sort_key: str = ""

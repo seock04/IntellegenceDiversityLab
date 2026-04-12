@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+from datetime import datetime
 from typing import Tuple
 
 from core.models import Entry
@@ -33,6 +34,16 @@ def parse_frontmatter(text: str) -> Tuple[dict, str]:
     return meta, body
 
 
+def build_sort_key(meta: dict, path: pathlib.Path, date: str) -> str:
+    explicit = meta.get('datetime') or meta.get('published_at') or meta.get('updated_at') or meta.get('created_at')
+    if explicit:
+        return explicit
+    timestamp = datetime.fromtimestamp(path.stat().st_mtime)
+    if date:
+        return f"{date}T{timestamp.strftime('%H:%M:%S')}"
+    return timestamp.isoformat(timespec='seconds')
+
+
 def load_entries(root: pathlib.Path, research_dir: pathlib.Path):
     entries = []
     if not research_dir.exists():
@@ -55,6 +66,7 @@ def load_entries(root: pathlib.Path, research_dir: pathlib.Path):
         next_action_en = meta.get('next_action_en', '')
         document_type = meta.get('document_type', 'research-note')
         linked_note = meta.get('linked_note', '')
+        sort_key = build_sort_key(meta, path, date)
         entries.append(
             Entry(
                 source_path=str(path.relative_to(root)),
@@ -70,9 +82,10 @@ def load_entries(root: pathlib.Path, research_dir: pathlib.Path):
                 body_html=simple_markdown_to_html(body),
                 document_type=document_type,
                 linked_note=linked_note,
+                sort_key=sort_key,
             )
         )
-    entries.sort(key=lambda x: x.date, reverse=True)
+    entries.sort(key=lambda x: x.sort_key or x.date, reverse=True)
     slug_map = {entry.source_path.split('/')[-1]: entry.slug for entry in entries}
     for entry in entries:
         if entry.document_type == 'research-note':
