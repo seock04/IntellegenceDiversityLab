@@ -53,6 +53,8 @@ def load_entries(root: pathlib.Path, research_dir: pathlib.Path):
         status = meta.get('status', 'accepted')
         next_action_ko = meta.get('next_action_ko', '')
         next_action_en = meta.get('next_action_en', '')
+        document_type = meta.get('document_type', 'research-note')
+        linked_note = meta.get('linked_note', '')
         entries.append(
             Entry(
                 source_path=str(path.relative_to(root)),
@@ -66,7 +68,14 @@ def load_entries(root: pathlib.Path, research_dir: pathlib.Path):
                 next_action_ko=next_action_ko,
                 next_action_en=next_action_en,
                 body_html=simple_markdown_to_html(body),
+                document_type=document_type,
+                linked_note=linked_note,
             )
         )
     entries.sort(key=lambda x: x.date, reverse=True)
+    slug_map = {entry.source_path.split('/')[-1]: entry.slug for entry in entries}
+    for entry in entries:
+        if entry.document_type == 'research-note':
+            candidate = entry.source_path.replace('.md', '-roundtable.md').split('/')[-1]
+            entry.linked_transcript_slug = slug_map.get(candidate, '')
     return entries

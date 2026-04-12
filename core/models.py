@@ -16,3 +16,6 @@ class Entry:
     next_action_ko: str
     next_action_en: str
     body_html: str
+    document_type: str = "research-note"
+    linked_note: str = ""
+    linked_transcript_slug: str = ""

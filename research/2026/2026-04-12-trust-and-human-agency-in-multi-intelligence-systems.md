@@ -3,8 +3,8 @@ title_ko: 다중지능 시스템에서 신뢰와 인간 주도성은 어떻게 �
 title_en: How Trust and Human Agency Should Be Designed in Multi-Intelligence Systems
 track: CAL-IDL
 date: 2026-04-12
-status: draft
-review_status: pending
+status: accepted
+review_status: accepted
 summary_ko: 인간과 다양한 형태의 지능이 함께 일하는 미래에서는 성능만이 아니라 신뢰, 인간 주도성, 참여 구조를 함께 설계해야 한다. 이번 초안은 기술, 목적, 문명, 시스템, 성장, 대화의 여섯 관점을 통해 그 핵심 설계 원칙을 정리한다.
 summary_en: In futures where humans work alongside diverse forms of intelligence, performance alone is not enough. Trust, human agency, and participation must also be designed intentionally. This draft organizes core design principles through six perspectives: technology, purpose, civilization, systems, learning, and dialogue.
 tags: [idl, trust, human-agency, ai, research]
@@ -14,8 +14,8 @@ embodiment_note_ko: 효율 중심 자동화 사고에서 한 걸음 물러나, �
 embodiment_note_en: Step back from efficiency-first automation thinking and ask whether human voice and felt control are still genuinely present.
 growth_signal_ko: 기술 논의와 인간 중심 설계를 연결하는 연구 언어가 더 선명해질 수 있다.
 growth_signal_en: This can sharpen a research language that connects technical change with human-centered design.
-review_request_ko: pending
-review_request_en: pending
+review_request_ko: accepted
+review_request_en: accepted
 slug: trust-and-human-agency-in-multi-intelligence-systems
 ---
 

@@ -79,6 +79,8 @@ def render_entry(entry) -> str:
   <article>
     {entry.body_html}
   </article>
+
+  {f'''<div class="block"><h2>Roundtable Transcript</h2><p><a href="{entry.linked_transcript_slug}.html">View the roundtable conversation record</a></p></div>''' if entry.linked_transcript_slug else ''}
 </body>
 </html>
 """
@@ -89,7 +91,7 @@ def render_index(entries) -> str:
     for entry in entries:
         cards.append(f"""
         <article class=\"card\">
-          <div class=\"meta\">{html.escape(entry.date)} · {html.escape(entry.status)}</div>
+          <div class=\"meta\">{html.escape(entry.date)} · {html.escape(entry.status)} · {html.escape(entry.document_type)}</div>
           <h2><a href=\"entries/{html.escape(entry.slug)}.html\">{html.escape(entry.title_ko)}</a></h2>
           <p>{html.escape(entry.summary_ko)}</p>
           <p><strong>Next:</strong> {html.escape(entry.next_action_ko)}</p>

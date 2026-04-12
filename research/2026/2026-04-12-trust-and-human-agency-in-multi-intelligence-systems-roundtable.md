@@ -3,8 +3,8 @@ title_ko: 다중지능 시스템에서 신뢰와 인간 주도성에 대한 원�
 title_en: Roundtable Transcript on Trust and Human Agency in Multi-Intelligence Systems
 track: CAL-IDL
 date: 2026-04-12
-status: draft
-review_status: pending
+status: accepted
+review_status: accepted
 document_type: roundtable-transcript
 linked_note: 2026-04-12-trust-and-human-agency-in-multi-intelligence-systems.md
 summary_ko: 다중지능 시스템에서 신뢰와 인간 주도성이 어떤 설계 원칙으로 보장되어야 하는지에 대해 여섯 페르소나가 논의한 원탁회의 기록.
